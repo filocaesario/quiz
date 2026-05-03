@@ -1,0 +1,258 @@
+/* =========================================
+   QUIZ PRO - HIGH CONTRAST (NAVY & WHITE)
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Latar Belakang Layar Utama (Biru Gelap) */
+body {
+    background-color: #0f172a; /* Biru Navy Gelap */
+    color: #f8fafc; /* Teks putih untuk area di luar kotak putih */
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- KARTU (CARD) KUIS (Putih Murni) --- */
+.card {
+    background-color: #ffffff; /* Kotak konten berwarna putih murni */
+    color: #1e293b; /* Semua teks di dalam kotak putih jadi abu-abu kehitaman */
+    border-radius: 16px;
+    padding: 40px;
+    
+    /* Bayangan tegas untuk memisahkan kotak putih dari background Navy */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+/* --- TIPOGRAFI DI DALAM KARTU PUTIH --- */
+h2, h3, h4 {
+    color: #0f172a; /* Biru Navy Pekat untuk Judul */
+    font-weight: 700;
+}
+
+/* Kotak Khusus untuk Pertanyaan agar lebih "Mengunci" Fokus */
+.pertanyaan {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #1e293b;
+    font-weight: 600;
+    
+    background-color: #f1f5f9; /* Abu-abu sangat terang */
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* --- TOMBOL (BUTTONS) --- */
+button, .btn-primary, .btn-secondary, .btn-action {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #3b82f6; /* Biru Terang (Blue) */
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #f8fafc;
+    color: #475569;
+    border: 2px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+/* Tombol Aksi Tabel */
+.btn-action {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    border: 1px solid transparent;
+}
+.btn-action.edit { background-color: #eff6ff; color: #3b82f6; border-color: #bfdbfe; }
+.btn-action.edit:hover { background-color: #3b82f6; color: white; }
+.btn-action.delete { background-color: #fef2f2; color: #ef4444; border-color: #fecaca; }
+.btn-action.delete:hover { background-color: #ef4444; color: white; }
+
+/* --- FORM INPUT --- */
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="text"], input[type="number"], input[type="password"], select, textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1; /* Border abu-abu tegas */
+    border-radius: 10px;
+    color: #1e293b;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* --- OPSI JAWABAN KUIS --- */
+.opsi-label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.opsi-label input[type="radio"] {
+    display: none;
+}
+
+.opsi-box {
+    background-color: #ffffff;
+    border: 2px solid #cbd5e1; /* Garis abu-abu tebal */
+    padding: 18px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #475569;
+}
+
+.opsi-box::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    margin-right: 15px;
+    transition: all 0.2s ease;
+}
+
+.opsi-label:hover .opsi-box {
+    border-color: #94a3b8;
+    background-color: #f8fafc;
+}
+
+/* State ketika opsi dipilih */
+.opsi-label input[type="radio"]:checked + .opsi-box {
+    background-color: #eff6ff; /* Latar biru sangat muda */
+    border-color: #3b82f6; /* Garis tepi biru */
+    color: #1e3a8a;
+    font-weight: 600;
+}
+
+.opsi-label input[type="radio"]:checked + .opsi-box::before {
+    border-color: #3b82f6;
+    background-color: #3b82f6;
+    box-shadow: inset 0 0 0 4px #eff6ff;
+}
+
+/* --- TABEL ADMIN --- */
+.table-riwayat {
+    width: 100%;
+    border-collapse: collapse; /* Kembali ke gaya tabel rapi klasik */
+    margin-top: 15px;
+}
+
+.table-riwayat th, .table-riwayat td {
+    padding: 12px 15px;
+    border-bottom: 50px solid #ffffff;
+    text-align: left;
+    color: #000000;
+}
+
+.table-riwayat th {
+    background-color: #f1f5f9;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.table-riwayat tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* --- BADGE & LAINNYA --- */
+.badge {
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.bg-success { background-color: #d1fae5; color: #059669; }
+.bg-danger { background-color: #ffffff; color: #dc2626; }
+
+.text-center { text-align: center; }
+.text-success { color: #059669; }
+.text-danger { color: #dc2626; }
+
+#box_belajar {
+    background-color: #f0fdf4 !important;
+    border: 1px solid #bbf7d0 !important;
+    color: #166534 !important;
+}
+
+.progress-container {
+    width: 100%;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    height: 10px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #ef4444;
+    transition: width 1s linear;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container { padding: 15px; margin: 10px auto; }
+    .card { padding: 25px; }
+    div[style*="display: flex"] { flex-direction: column; gap: 0 !important; }
+    .action-buttons { flex-direction: column-reverse; gap: 10px; }
+    .action-buttons button, .action-buttons a { width: 100%; margin-top: 5px; }
+}
